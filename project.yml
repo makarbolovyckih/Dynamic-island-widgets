@@ -1,0 +1,46 @@
+name: IslandHub
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+targets:
+  IslandHub:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.IslandHub
+        GENERATE_INFOPLIST_FILE: "YES"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Island Hub
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        NSCalendarsFullAccessUsageDescription: Shows your next event in the Dynamic Island.
+        NSAppleMusicUsageDescription: Lets you start your playlists from Control Center.
+        NSLocationWhenInUseUsageDescription: Used once to set your weather location.
+    dependencies:
+      - target: IslandHubWidgets
+        embed: true
+  IslandHubWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.IslandHub.Widgets
+        GENERATE_INFOPLIST_FILE: "YES"
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Island Hub Widgets
+        NSSupportsLiveActivities: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
