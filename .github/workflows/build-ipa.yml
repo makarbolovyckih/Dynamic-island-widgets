@@ -29,6 +29,10 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build | tee build.log | tail -n 40
 
+      - name: Check extension plist
+        run: |
+          plutil -p build/Build/Products/Release-iphoneos/IslandHub.app/PlugIns/IslandHubWidgets.appex/Info.plist | grep -E "CFBundleVersion|CFBundleShortVersionString|CFBundleIdentifier"
+
       - name: Package IPA
         run: |
           mkdir Payload
